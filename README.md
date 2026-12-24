@@ -51,7 +51,7 @@ pnpm dlx lighthouse http://localhost:3000 --chrome-flags="--headless" --view
 
 ## Dependency security
 
-Next.js is pinned to the latest stable release verified on 2026-10-23, `16.4.3`. React and React DOM use `19.3.1` or compatible patches. Node types stay on the latest Node 22 release to match CI.
+Next.js is pinned to `16.4.6`, the latest 16.4 patch verified on 2026-12-24. React and React DOM use `19.3.1` or compatible patches. Node types stay on the latest Node 22 release to match CI.
 
 Three targeted pnpm overrides enforce patched transitive dependencies: `source-map-js` 1.2.2 for [GHSA-68fv-2mgg-jv7q](https://github.com/advisories/GHSA-68fv-2mgg-jv7q), `compression` 1.8.2 under `serve` for [GHSA-vc2v-76pw-4v95](https://github.com/advisories/GHSA-vc2v-76pw-4v95), and `minimatch` 11 under `serve-handler` for [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). The latter two are needed because the latest `serve` still pins older versions; `serve` is only used by `pnpm start` to preview the static export. Remove these overrides when upstream dependencies resolve patched versions themselves.
 
